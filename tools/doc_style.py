@@ -170,36 +170,151 @@ def add_table(document: Document, number: str, title: str, headers: list[str], r
     blank(document)
 
 
-def add_code_table(document: Document, number: str, title: str, lines: list[str], cell: str = "1") -> None:
+def wrap_code_line(line: str, width: int = 68) -> list[str]:
+    text = line.replace("\t", "    ")
+    if not text:
+        return [" "]
+    parts: list[str] = []
+    while len(text) > width:
+        window = text[:width]
+        cut = window.rfind(" ")
+        if cut < width // 2:
+            cut = width
+            chunk = text[:cut]
+            text = text[cut:]
+        else:
+            chunk = text[:cut]
+            text = text[cut + 1 :]
+        parts.append(chunk if chunk else " ")
+    parts.append(text if text else " ")
+    return parts
+
+
+def code_rows(lines: list[str], width: int = 68) -> list[tuple[str, str]]:
+    rows: list[tuple[str, str]] = []
+    for number, line in enumerate(lines, start=1):
+        pieces = wrap_code_line(line, width)
+        for index, piece in enumerate(pieces):
+            rows.append((str(number) if index == 0 else "", piece))
+    return rows
+
+
+def _dxa(cm: float) -> str:
+    return str(int(round(cm * 1440 / 2.54)))
+
+
+def lock_code_table(table, widths_cm: tuple[float, float, float]) -> None:
+    table.autofit = False
+    table.allow_autofit = False
+    tbl = table._tbl
+    tbl_pr = tbl.tblPr
+    for child in list(tbl_pr):
+        if child.tag in {qn("w:tblW"), qn("w:tblLayout"), qn("w:jc"), qn("w:tblInd"), qn("w:tblBorders"), qn("w:tblCellMar")}:
+            tbl_pr.remove(child)
+    total = _dxa(sum(widths_cm))
+    tbl_pr.append(parse_xml(f'<w:tblW xmlns:w="{W_NS}" w:w="{total}" w:type="dxa"/>'))
+    tbl_pr.append(parse_xml(f'<w:jc xmlns:w="{W_NS}" w:val="center"/>'))
+    tbl_pr.append(parse_xml(f'<w:tblInd xmlns:w="{W_NS}" w:w="0" w:type="dxa"/>'))
+    tbl_pr.append(parse_xml(f'<w:tblLayout xmlns:w="{W_NS}" w:type="fixed"/>'))
+    tbl_pr.append(
+        parse_xml(
+            f'<w:tblBorders xmlns:w="{W_NS}">'
+            '<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+            '<w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+            '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+            '<w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+            '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+            '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+            "</w:tblBorders>"
+        )
+    )
+    tbl_pr.append(
+        parse_xml(
+            f'<w:tblCellMar xmlns:w="{W_NS}">'
+            '<w:top w:w="20" w:type="dxa"/>'
+            '<w:left w:w="40" w:type="dxa"/>'
+            '<w:bottom w:w="20" w:type="dxa"/>'
+            '<w:right w:w="40" w:type="dxa"/>'
+            "</w:tblCellMar>"
+        )
+    )
+    grid = tbl.tblGrid
+    for child in list(grid):
+        grid.remove(child)
+    for width in widths_cm:
+        grid.append(parse_xml(f'<w:gridCol xmlns:w="{W_NS}" w:w="{_dxa(width)}"/>'))
+
+
+def _set_cell_width(cell, width_cm: float) -> None:
+    tc = cell._tc
+    tc_pr = tc.get_or_add_tcPr()
+    for child in list(tc_pr):
+        if child.tag == qn("w:tcW"):
+            tc_pr.remove(child)
+    tc_pr.append(parse_xml(f'<w:tcW xmlns:w="{W_NS}" w:w="{_dxa(width_cm)}" w:type="dxa"/>'))
+
+
+def _keep_row(row) -> None:
+    tr = row._tr
+    tr_pr = tr.get_or_add_trPr()
+    tr_pr.append(parse_xml(f'<w:cantSplit xmlns:w="{W_NS}"/>'))
+    tr_pr.append(parse_xml(f'<w:trHeight xmlns:w="{W_NS}" w:val="260" w:hRule="atLeast"/>'))
+
+
+def add_code_table(
+    document: Document,
+    number: str,
+    title: str,
+    lines: list[str],
+    cell: str = "1",
+    paginate: bool = False,
+) -> None:
     """Таблица исходного кода со столбцами C и R, как в бланке."""
-    chunk = 35
-    for part, start in enumerate(range(0, len(lines), chunk)):
-        piece = lines[start : start + chunk]
-        blank(document)
+    rows = code_rows(lines)
+    widths = (1.15, 1.25, 14.5)
+    if paginate:
+        chunks = []
+        first, rest = 28, 40
+        cursor = 0
+        while cursor < len(rows):
+            size = first if not chunks else rest
+            chunks.append(rows[cursor : cursor + size])
+            cursor += size
+    else:
+        chunks = [rows[index : index + 32] for index in range(0, len(rows), 32)]
+    for part, piece in enumerate(chunks):
         if part == 0:
+            blank(document)
             number_p = add_paragraph(document, f"Таблица {number}", "_Рис")
             number_p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
             add_paragraph(document, title, "_Рис")
         else:
+            if paginate:
+                document.add_page_break()
+            else:
+                blank(document)
             cont = add_paragraph(document, f"Продолжение таблицы {number}", "_Рис")
+            cont.alignment = WD_ALIGN_PARAGRAPH.CENTER
             for run in cont.runs:
                 run.italic = True
         table = document.add_table(rows=1, cols=3)
         table.style = "Table Grid"
-        table.autofit = False
-        widths = (Cm(1.3), Cm(1.3), Cm(13.8))
+        lock_code_table(table, widths)
         for index, header in enumerate(("C", "R", "Исходный код – Python")):
             fill_cell(table.rows[0].cells[index], header, size=11, center=True, bold=True)
             shade_header(table.rows[0].cells[index])
-            table.rows[0].cells[index].width = widths[index]
-        for offset, line in enumerate(piece, start=start + 1):
+            _set_cell_width(table.rows[0].cells[index], widths[index])
+        _keep_row(table.rows[0])
+        for row_number, line in piece:
             cells = table.add_row().cells
             fill_cell(cells[0], cell, size=10, center=True, mono=True)
-            fill_cell(cells[1], str(offset), size=10, center=True, mono=True)
-            fill_cell(cells[2], line if line else " ", size=9, mono=True)
+            fill_cell(cells[1], row_number if row_number else " ", size=10, center=True, mono=True)
+            fill_cell(cells[2], line, size=9, mono=True)
             for cell_obj, width in zip(cells, widths):
-                cell_obj.width = width
-        blank(document)
+                _set_cell_width(cell_obj, width)
+            _keep_row(table.rows[-1])
+        if not paginate:
+            blank(document)
 
 
 def comma(value: float, digits: int = 1) -> str:

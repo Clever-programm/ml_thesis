@@ -12,7 +12,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT_PATH = ROOT / "outputs" / "language" / "song_experiment.json"
 
-# Фрагмент поэмы «Коробейники» (1861) по тексту Викитеки, источник ПСС 1981–2000.
 SONG_TITLE = "Коробейники"
 SONG_AUTHOR = "Н. А. Некрасов"
 QUESTION = "Куда коробейник зовёт свою зазнобушку выйти?"
@@ -138,7 +137,7 @@ def main() -> None:
         try:
             text = summarize(sum_model, sum_tokenizer, CONTEXT, min_len, max_len, device)
             error = ""
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             text = ""
             error = str(exc)
         summaries.append({"min_length": min_len, "max_length": max_len, "summary": text, "error": error})

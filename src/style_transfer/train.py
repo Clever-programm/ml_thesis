@@ -43,7 +43,6 @@ RU_LABELS = {
     "brutalism": "брутализм",
 }
 
-# Имена timm соответствуют моделям Keras из методического блокнота.
 MODELS = {
     "xception": {"timm": "legacy_xception", "input": 299, "role": "модель варианта 31"},
     "mobilenet_v2": {"timm": "mobilenetv2_100", "input": 224, "role": "сравнение, лёгкая модель"},

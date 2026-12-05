@@ -51,7 +51,6 @@ def sample(logits: torch.Tensor, temperature: float) -> int:
 
 
 def detokenize(tokens: list[str]) -> str:
-    # Запрос уже заканчивается меткой первого шага, поэтому нумерация начинается сразу.
     parts: list[str] = ["1. "]
     step_no = 1
     for token in tokens:

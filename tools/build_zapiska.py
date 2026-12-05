@@ -701,6 +701,7 @@ def appendices(document: Document, ollama: list) -> None:
         "А.1",
         "Сценарий трансферного обучения, файл src/style_transfer/train.py",
         read_lines(ROOT / "src" / "style_transfer" / "train.py"),
+        paginate=True,
     )
     add_heading1(document, "Приложение Б. Модель пошаговых кулинарных инструкций")
     add_paragraph(document, "Класс сети и цикл обучения приведены полностью.")
@@ -749,7 +750,6 @@ def build() -> Document:
 def refresh_in_word(path: Path) -> None:
     import win32com.client
 
-    # Отдельный процесс: Dispatch подключился бы к уже открытому Word пользователя.
     word = win32com.client.DispatchEx("Word.Application")
     word.Visible = False
     word.DisplayAlerts = 0
@@ -800,7 +800,7 @@ def main() -> None:
     print("записано", OUT)
     try:
         refresh_in_word(OUT)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print("Word не обновил оглавление:", exc)
 
 
