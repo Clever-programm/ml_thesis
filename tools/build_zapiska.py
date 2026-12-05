@@ -710,12 +710,15 @@ def appendices(document: Document, ollama: list) -> None:
         "Б.1",
         "Класс RecipeLSTM, файл src/recipe_lstm/model.py",
         read_lines(ROOT / "src" / "recipe_lstm" / "model.py"),
+        paginate=True,
     )
+    document.add_page_break()
     add_code_table(
         document,
         "Б.2",
         "Обучение RecipeLSTM, файл src/recipe_lstm/train.py",
         read_lines(ROOT / "src" / "recipe_lstm" / "train.py"),
+        paginate=True,
     )
     add_heading1(document, "Приложение В. Ответы языковых моделей")
     add_paragraph(document, "Ответы приведены целиком, в том виде, в котором их вернула локальная Ollama. Баллы за эти ответы стоят в таблице 2.6.")
