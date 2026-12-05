@@ -35,8 +35,9 @@ def add_paragraph(document: Document, text: str = "", style: str = "_Абзац"
 
 
 def add_heading1(document: Document, text: str) -> Paragraph:
-    document.add_page_break()
-    return add_paragraph(document, text, "_Заг1")
+    paragraph = add_paragraph(document, text, "_Заг1")
+    paragraph.paragraph_format.page_break_before = True
+    return paragraph
 
 
 def add_heading2(document: Document, text: str) -> Paragraph:
@@ -273,13 +274,16 @@ def add_code_table(
     rows = code_rows(lines)
     widths = (1.15, 1.25, 14.5)
     if paginate:
-        chunks = []
-        first, rest = 28, 40
-        cursor = 0
-        while cursor < len(rows):
-            size = first if not chunks else rest
-            chunks.append(rows[cursor : cursor + size])
-            cursor += size
+        if len(rows) <= 40:
+            chunks = [rows]
+        else:
+            chunks = []
+            first, rest = 28, 40
+            cursor = 0
+            while cursor < len(rows):
+                size = first if not chunks else rest
+                chunks.append(rows[cursor : cursor + size])
+                cursor += size
     else:
         chunks = [rows[index : index + 32] for index in range(0, len(rows), 32)]
     for part, piece in enumerate(chunks):
