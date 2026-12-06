@@ -1,0 +1,35 @@
+[
+  {
+    "title": "tomato omelette",
+    "ingredients": [
+      "2 eggs",
+      "1 tomato",
+      "salt",
+      "butter"
+    ],
+    "temperature": 0.8,
+    "generation": "1.  melt butter in skillet and heat 4 to 8 minutes.\n2.  stir over medium heat until thick and creamy.\n3.  pour over cheese and mix well.\n4.  pour into greased 9 x 13 - inch pan. bake at 350 ° for 25 minutes."
+  },
+  {
+    "title": "garlic pasta",
+    "ingredients": [
+      "spaghetti",
+      "garlic",
+      "olive oil",
+      "salt"
+    ],
+    "temperature": 0.8,
+    "generation": "1.  brown ground beef until tender and drain.\n2.  combine all ingredients except potatoes and mix well.\n3.  add wieners, pepper and blueberries.\n4.  pour into 1 - quart casserole.\n5.  bake at 350 ° for 30 to 45 minutes."
+  },
+  {
+    "title": "cucumber salad",
+    "ingredients": [
+      "cucumber",
+      "sour cream",
+      "dill",
+      "salt"
+    ],
+    "temperature": 0.8,
+    "generation": "1.  cut all ingredients in hot dressing.\n2.  add one / 4 of cheese.\n3.  toss well.\n4.  add the sherry.\n5.  garnish with ritz juice.\n6.  this!"
+  }
+]

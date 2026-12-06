@@ -1,0 +1,122 @@
+[
+  {
+    "file": "art_nouveau/007.jpg",
+    "true": "модерн",
+    "xception": {
+      "pred": "модерн",
+      "prob": 0.7699
+    },
+    "mobilenet_v2": {
+      "pred": "модерн",
+      "prob": 0.9024
+    },
+    "efficientnet_b0": {
+      "pred": "модерн",
+      "prob": 0.8755
+    },
+    "vgg16": {
+      "pred": "модерн",
+      "prob": 0.9338
+    }
+  },
+  {
+    "file": "baroque/002.jpg",
+    "true": "барокко",
+    "xception": {
+      "pred": "модерн",
+      "prob": 0.2854
+    },
+    "mobilenet_v2": {
+      "pred": "модерн",
+      "prob": 0.3963
+    },
+    "efficientnet_b0": {
+      "pred": "модерн",
+      "prob": 0.4782
+    },
+    "vgg16": {
+      "pred": "модерн",
+      "prob": 0.3115
+    }
+  },
+  {
+    "file": "brutalism/002.jpg",
+    "true": "брутализм",
+    "xception": {
+      "pred": "брутализм",
+      "prob": 0.951
+    },
+    "mobilenet_v2": {
+      "pred": "брутализм",
+      "prob": 0.945
+    },
+    "efficientnet_b0": {
+      "pred": "брутализм",
+      "prob": 0.8228
+    },
+    "vgg16": {
+      "pred": "брутализм",
+      "prob": 0.726
+    }
+  },
+  {
+    "file": "constructivism/003.jpg",
+    "true": "конструктивизм",
+    "xception": {
+      "pred": "конструктивизм",
+      "prob": 0.9966
+    },
+    "mobilenet_v2": {
+      "pred": "конструктивизм",
+      "prob": 0.9927
+    },
+    "efficientnet_b0": {
+      "pred": "конструктивизм",
+      "prob": 0.9973
+    },
+    "vgg16": {
+      "pred": "конструктивизм",
+      "prob": 0.8491
+    }
+  },
+  {
+    "file": "gothic/002.jpg",
+    "true": "готика",
+    "xception": {
+      "pred": "готика",
+      "prob": 0.7605
+    },
+    "mobilenet_v2": {
+      "pred": "готика",
+      "prob": 0.928
+    },
+    "efficientnet_b0": {
+      "pred": "готика",
+      "prob": 0.8014
+    },
+    "vgg16": {
+      "pred": "готика",
+      "prob": 0.3503
+    }
+  },
+  {
+    "file": "neoclassical/007.jpg",
+    "true": "классицизм",
+    "xception": {
+      "pred": "классицизм",
+      "prob": 0.858
+    },
+    "mobilenet_v2": {
+      "pred": "классицизм",
+      "prob": 0.9392
+    },
+    "efficientnet_b0": {
+      "pred": "классицизм",
+      "prob": 0.9311
+    },
+    "vgg16": {
+      "pred": "классицизм",
+      "prob": 0.702
+    }
+  }
+]

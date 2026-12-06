@@ -1,3 +1,9 @@
+# Локальные данные и окружение курсовой
+.venv/
+data/
+docs/_blank_extract.txt
+docs/_notebook_download/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
